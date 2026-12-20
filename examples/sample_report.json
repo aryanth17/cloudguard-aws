@@ -1,0 +1,193 @@
+{
+  "generated_at": "2026-12-20T18:35:26.871367+00:00",
+  "risk_score": 100,
+  "summary": {
+    "CRITICAL": 2,
+    "HIGH": 6,
+    "MEDIUM": 5,
+    "LOW": 2
+  },
+  "findings": [
+    {
+      "check_id": "S3-001",
+      "title": "S3 bucket is publicly accessible via ACL",
+      "severity": "CRITICAL",
+      "resource": "arn:aws:s3:::customer-exports",
+      "region": "global",
+      "description": "Bucket grants READ to everyone.",
+      "remediation": "Remove public grants and enable S3 Block Public Access.",
+      "cis_control": "CIS AWS 2.1.4",
+      "mitre_technique": "T1530 Data from Cloud Storage",
+      "extra": {}
+    },
+    {
+      "check_id": "EC2-002",
+      "title": "Redis (port 6379) open to the internet",
+      "severity": "CRITICAL",
+      "resource": "sg-7a26f6681902049b3 (legacy-web)",
+      "region": "us-east-1",
+      "description": "Inbound rule exposes Redis on port 6379 to 0.0.0.0/0.",
+      "remediation": "Limit access to a VPN/bastion CIDR or use SSM Session Manager.",
+      "cis_control": "CIS AWS 5.2",
+      "mitre_technique": "T1133 External Remote Services",
+      "extra": {}
+    },
+    {
+      "check_id": "S3-002",
+      "title": "S3 Block Public Access not fully enabled",
+      "severity": "HIGH",
+      "resource": "arn:aws:s3:::customer-exports",
+      "region": "global",
+      "description": "One or more Block Public Access settings are off, so the bucket could be made public.",
+      "remediation": "Turn on all four Block Public Access settings for the bucket.",
+      "cis_control": "CIS AWS 2.1.4",
+      "mitre_technique": "T1530 Data from Cloud Storage",
+      "extra": {}
+    },
+    {
+      "check_id": "S3-002",
+      "title": "S3 Block Public Access not fully enabled",
+      "severity": "HIGH",
+      "resource": "arn:aws:s3:::app-logs-archive",
+      "region": "global",
+      "description": "One or more Block Public Access settings are off, so the bucket could be made public.",
+      "remediation": "Turn on all four Block Public Access settings for the bucket.",
+      "cis_control": "CIS AWS 2.1.4",
+      "mitre_technique": "T1530 Data from Cloud Storage",
+      "extra": {}
+    },
+    {
+      "check_id": "IAM-001",
+      "title": "Console user without MFA",
+      "severity": "HIGH",
+      "resource": "arn:aws:iam::123456789012:user/dev-admin",
+      "region": "global",
+      "description": "User 'dev-admin' can sign in to the console without multi-factor authentication.",
+      "remediation": "Require MFA for all console users.",
+      "cis_control": "CIS AWS 1.10",
+      "mitre_technique": "T1078.004 Valid Cloud Accounts",
+      "extra": {}
+    },
+    {
+      "check_id": "IAM-003",
+      "title": "User has AdministratorAccess attached directly",
+      "severity": "HIGH",
+      "resource": "arn:aws:iam::123456789012:user/dev-admin",
+      "region": "global",
+      "description": "User 'dev-admin' has full admin rights attached directly instead of via a role or group.",
+      "remediation": "Apply least privilege: grant admin through a role with MFA, not to users.",
+      "cis_control": "CIS AWS 1.16",
+      "mitre_technique": "T1098 Account Manipulation",
+      "extra": {}
+    },
+    {
+      "check_id": "EC2-002",
+      "title": "SSH (port 22) open to the internet",
+      "severity": "HIGH",
+      "resource": "sg-7a26f6681902049b3 (legacy-web)",
+      "region": "us-east-1",
+      "description": "Inbound rule exposes SSH on port 22 to 0.0.0.0/0.",
+      "remediation": "Limit access to a VPN/bastion CIDR or use SSM Session Manager.",
+      "cis_control": "CIS AWS 5.2",
+      "mitre_technique": "T1133 External Remote Services",
+      "extra": {}
+    },
+    {
+      "check_id": "CT-001",
+      "title": "No active CloudTrail trail",
+      "severity": "HIGH",
+      "resource": "account",
+      "region": "us-east-1",
+      "description": "API activity in this region is not being recorded, which blocks incident investigation.",
+      "remediation": "Create a multi-region trail with log file validation enabled.",
+      "cis_control": "CIS AWS 3.1",
+      "mitre_technique": "T1562.008 Disable Cloud Logs",
+      "extra": {}
+    },
+    {
+      "check_id": "S3-003",
+      "title": "S3 bucket has no default encryption",
+      "severity": "MEDIUM",
+      "resource": "arn:aws:s3:::customer-exports",
+      "region": "global",
+      "description": "Objects are not encrypted at rest by default.",
+      "remediation": "Enable default SSE-S3 or SSE-KMS encryption.",
+      "cis_control": "CIS AWS 2.1.1",
+      "mitre_technique": "",
+      "extra": {}
+    },
+    {
+      "check_id": "S3-003",
+      "title": "S3 bucket has no default encryption",
+      "severity": "MEDIUM",
+      "resource": "arn:aws:s3:::app-logs-archive",
+      "region": "global",
+      "description": "Objects are not encrypted at rest by default.",
+      "remediation": "Enable default SSE-S3 or SSE-KMS encryption.",
+      "cis_control": "CIS AWS 2.1.1",
+      "mitre_technique": "",
+      "extra": {}
+    },
+    {
+      "check_id": "IAM-004",
+      "title": "No account password policy",
+      "severity": "MEDIUM",
+      "resource": "account",
+      "region": "global",
+      "description": "The account has no IAM password policy configured.",
+      "remediation": "Create a password policy with length 14+ and reuse prevention.",
+      "cis_control": "CIS AWS 1.8",
+      "mitre_technique": "",
+      "extra": {}
+    },
+    {
+      "check_id": "EC2-003",
+      "title": "EBS encryption by default is off",
+      "severity": "MEDIUM",
+      "resource": "account",
+      "region": "us-east-1",
+      "description": "New EBS volumes in this region are not encrypted automatically.",
+      "remediation": "Enable EBS encryption by default in EC2 settings.",
+      "cis_control": "CIS AWS 2.2.1",
+      "mitre_technique": "",
+      "extra": {}
+    },
+    {
+      "check_id": "EC2-004",
+      "title": "Unencrypted EBS volume",
+      "severity": "MEDIUM",
+      "resource": "vol-5291863dd54b53b22",
+      "region": "us-east-1",
+      "description": "Volume data is not encrypted at rest.",
+      "remediation": "Snapshot the volume, copy it with encryption, and replace it.",
+      "cis_control": "",
+      "mitre_technique": "",
+      "extra": {}
+    },
+    {
+      "check_id": "S3-004",
+      "title": "S3 bucket versioning disabled",
+      "severity": "LOW",
+      "resource": "arn:aws:s3:::customer-exports",
+      "region": "global",
+      "description": "Without versioning, deleted or ransomware-encrypted objects cannot be recovered.",
+      "remediation": "Enable versioning (and MFA Delete for critical buckets).",
+      "cis_control": "",
+      "mitre_technique": "T1485 Data Destruction",
+      "extra": {}
+    },
+    {
+      "check_id": "S3-004",
+      "title": "S3 bucket versioning disabled",
+      "severity": "LOW",
+      "resource": "arn:aws:s3:::app-logs-archive",
+      "region": "global",
+      "description": "Without versioning, deleted or ransomware-encrypted objects cannot be recovered.",
+      "remediation": "Enable versioning (and MFA Delete for critical buckets).",
+      "cis_control": "",
+      "mitre_technique": "T1485 Data Destruction",
+      "extra": {}
+    }
+  ],
+  "errors": []
+}
